@@ -1,0 +1,6 @@
+id,mission_name,destination,launch_window_start,launch_window_end,description
+1,Artemis Nova,Moon,2026-03-01,2026-03-10,Lunar orbit and surface science mission
+2,Red Horizon,Mars,2026-09-15,2026-10-05,Long-duration research stay at Mars orbital station
+3,Station Sentinel,Space Station,2025-12-01,2025-12-20,Maintenance and crew rotation to deep-orbit station
+4,Europa Quest,Europa,2027-04-10,2027-05-01,Ice-penetrating probe deployment and sample analysis
+5,Titan Skydancer,Titan,2027-10-01,2027-11-01,Atmospheric balloon survey and surface drone landing

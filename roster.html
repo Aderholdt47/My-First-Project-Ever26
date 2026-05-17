@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Active Roster - Project Genesis</title>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Rajdhani:wght@400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="stars"></div>
+
+<div class="container roster-container">
+    <h1>Active Mission Board</h1>
+    <div class="table-responsive" style="margin-bottom: 40px;">
+        <table>
+            <thead>
+                <tr>
+                    <th>Mission Name</th>
+                    <th>Destination</th>
+                    <th>Launch Window</th>
+                    <th>Objective</th>
+                </tr>
+            </thead>
+            <tbody id="missionBody">
+                <tr><td colspan="4" class="empty-state">Establishing connection to mainframe...</td></tr>
+            </tbody>
+        </table>
+    </div>
+
+    <h1>Active Crew Roster</h1>
+     <div class="controls">
+        <a href="index.html" class="nav-btn">&lt; Back to Signup</a>
+        <select id="roleFilter">
+            <option value="All">Filter by Role: All</option>
+            <option value="Pilot">Pilot</option>
+            <option value="Engineer">Engineer</option>
+            <option value="Scientist">Scientist</option>
+            <option value="Medic">Medic</option>
+            <option value="Security">Security</option>
+        </select>
+        <button id="clearDataBtn" class="danger-btn">Clear All Data</button>
+    </div>
+
+    <div class="table-responsive">
+        <table>
+            <thead>
+                <tr>
+                    <th>Name</th>
+                    <th>Role</th>
+                    <th>Destination</th>
+                    <th>Experience</th>
+                    <th>Comms (Email)</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody id="rosterBody">
+                </tbody>
+        </table>
+    </div>
+
+    <div class="footer">
+        <span id="crewCount">Total Crew: 0</span>
+        <span id="crewSummary">Awaiting deployments.</span>
+    </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>

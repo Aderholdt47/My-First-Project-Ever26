@@ -1,0 +1,346 @@
+:root {
+    --neon-blue: #00f3ff;
+    --neon-purple: #bc13fe;
+    --neon-red: #ff0055;
+    --dark-bg: #030407; /* Deeper, darker space black */
+    --panel-bg: rgba(10, 12, 18, 0.65); /* More transparent for glass effect */
+}
+
+/* --- DEEP SPACE BACKGROUND --- */
+body {
+    background-color: var(--dark-bg);
+    color: #fff;
+    font-family: 'Rajdhani', sans-serif;
+    margin: 0;
+    padding: 40px 20px;
+    display: flex;
+    justify-content: center;
+    position: relative;
+    overflow-x: hidden;
+    min-height: 100vh;
+}
+
+/* CSS Glowing Planet */
+body::before {
+    content: '';
+    position: fixed;
+    top: -150px;
+    right: -100px;
+    width: 500px;
+    height: 500px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 30% 30%, var(--neon-purple), #1a0033 60%, transparent 75%);
+    box-shadow: 0 0 120px rgba(188, 19, 254, 0.3);
+    z-index: -2;
+    opacity: 0.8;
+}
+
+/* CSS Blue Nebula */
+body::after {
+    content: '';
+    position: fixed;
+    bottom: -200px;
+    left: -150px;
+    width: 600px;
+    height: 600px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 50% 50%, var(--neon-blue), transparent 60%);
+    filter: blur(120px);
+    z-index: -2;
+    opacity: 0.15;
+}
+
+/* Twinkling Starfield */
+.stars {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+    pointer-events: none;
+    background-image: 
+        radial-gradient(2px 2px at 20px 30px, #ffffff, rgba(0,0,0,0)),
+        radial-gradient(2px 2px at 40px 70px, #a9b1d6, rgba(0,0,0,0)),
+        radial-gradient(2px 2px at 50px 160px, #ffffff, rgba(0,0,0,0)),
+        radial-gradient(2px 2px at 90px 40px, #a9b1d6, rgba(0,0,0,0)),
+        radial-gradient(2px 2px at 130px 80px, #ffffff, rgba(0,0,0,0)),
+        radial-gradient(2px 2px at 160px 120px, #a9b1d6, rgba(0,0,0,0));
+    background-repeat: repeat;
+    background-size: 200px 200px;
+    animation: twinkle 5s infinite alternate ease-in-out;
+}
+
+@keyframes twinkle {
+    0% { opacity: 0.4; }
+    100% { opacity: 1; transform: scale(1.02); }
+}
+
+/* --- GLASSMORPHISM CONTAINERS --- */
+.container {
+    background: var(--panel-bg);
+    border: 1px solid rgba(0, 243, 255, 0.3);
+    box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.5), inset 0 0 20px rgba(0, 243, 255, 0.05);
+    backdrop-filter: blur(12px); /* Creates the frosted glass effect over the planet/stars */
+    -webkit-backdrop-filter: blur(12px);
+    border-radius: 12px;
+    padding: 30px;
+    width: 100%;
+    position: relative;
+    z-index: 1;
+}
+
+.signup-container {
+    max-width: 600px;
+}
+
+.roster-container {
+    max-width: 1000px; 
+    display: flex; 
+    flex-direction: column;
+}
+
+/* --- TYPOGRAPHY --- */
+h1, h2 {
+    font-family: 'Orbitron', sans-serif;
+    text-align: center;
+    color: #fff;
+    text-shadow: 0 0 10px var(--neon-blue), 0 0 20px var(--neon-blue);
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    margin-bottom: 10px;
+}
+
+h2 {
+    color: var(--neon-blue);
+    text-shadow: none;
+    font-size: 1.2em;
+    letter-spacing: 1px;
+}
+
+/* --- FORMS & INPUTS --- */
+.form-group {
+    margin-bottom: 20px;
+}
+
+label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 600;
+    font-size: 1.1em;
+    color: #a9b1d6;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+input[type="text"], input[type="email"], select, textarea {
+    width: 100%;
+    padding: 12px;
+    background: rgba(0, 0, 0, 0.6);
+    border: 1px solid #2a2e3f;
+    color: var(--neon-blue);
+    border-radius: 4px; 
+    font-size: 1em;
+    box-sizing: border-box;
+    font-family: 'Orbitron', sans-serif;
+    transition: 0.3s;
+}
+
+input:focus, select:focus, textarea:focus { 
+    outline: none; 
+    border-color: var(--neon-purple); 
+    box-shadow: 0 0 15px rgba(188, 19, 254, 0.4); 
+    background: rgba(0, 0, 0, 0.8);
+}
+
+.radio-group {
+    display: flex;
+    gap: 15px;
+}
+
+/* --- NEON BUTTONS --- */
+button {
+    font-family: 'Orbitron', sans-serif;
+    cursor: pointer;
+    text-transform: uppercase;
+    border-radius: 4px;
+    transition: 0.3s;
+    letter-spacing: 1px;
+}
+
+.primary-btn { 
+    width: 100%;
+    padding: 15px;
+    background: transparent; 
+    color: var(--neon-blue);
+    border: 2px solid var(--neon-blue); 
+    font-size: 1.2em;
+    font-weight: bold;
+    box-shadow: 0 0 10px rgba(0, 243, 255, 0.2);
+}
+
+.primary-btn:hover { 
+    background: var(--neon-blue);
+    color: #000; 
+    box-shadow: 0 0 25px var(--neon-blue); 
+    transform: translateY(-2px);
+}
+
+.nav-btn {
+    padding: 10px;
+    background: rgba(0,0,0,0.5);
+    border: 1px solid var(--neon-blue);
+    color: var(--neon-blue);
+    text-decoration: none;
+}
+
+.nav-btn:hover {
+    background: var(--neon-blue);
+    color: #000;
+    box-shadow: 0 0 15px var(--neon-blue);
+}
+
+.danger-btn {
+    padding: 10px;
+    background: transparent;
+    border: 1px solid var(--neon-red);
+    color: var(--neon-red);
+}
+
+.danger-btn:hover {
+    background: var(--neon-red);
+    color: #fff;
+    box-shadow: 0 0 15px var(--neon-red);
+}
+
+.action-btn {
+    background: transparent;
+    border: 1px solid var(--neon-red);
+    color: var(--neon-red);
+    padding: 5px 10px;
+    font-size: 0.8em;
+}
+
+.action-btn:hover {
+    background: var(--neon-red);
+    color: #fff;
+    box-shadow: 0 0 10px var(--neon-red);
+}
+
+.controls {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 20px;
+    align-items: center;
+    gap: 10px;
+}
+
+.controls select {
+    width: auto;
+    font-family: 'Orbitron', sans-serif;
+    color: var(--neon-blue);
+    border-color: var(--neon-blue);
+}
+
+.error {
+    color: var(--neon-red);
+    font-size: 0.9em;
+    margin-top: 5px;
+    display: none;
+    text-shadow: 0 0 5px var(--neon-red);
+}
+
+/* --- HUD TABLES --- */
+.table-responsive {
+    width: 100%;
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 600px;
+}
+
+th, td {
+    padding: 15px;
+    text-align: left;
+    border-bottom: 1px solid rgba(0, 243, 255, 0.2);
+}
+
+th {
+    font-family: 'Orbitron', sans-serif;
+    color: var(--neon-blue);
+    border-bottom: 2px solid var(--neon-blue);
+    letter-spacing: 1px;
+}
+
+tr {
+    transition: 0.2s;
+}
+
+tr:hover {
+    background: rgba(0, 243, 255, 0.1);
+}
+
+.footer {
+    margin-top: 30px;
+    padding-top: 20px;
+    border-top: 1px solid rgba(0, 243, 255, 0.2);
+    display: flex;
+    justify-content: space-between;
+    color: var(--neon-blue);
+    font-family: 'Orbitron', sans-serif;
+}
+
+.empty-state {
+    text-align: center;
+    padding: 40px;
+    color: #a9b1d6;
+    font-style: italic;
+    letter-spacing: 1px;
+}
+
+/* --- RESPONSIVE BREAKPOINTS --- */
+@media screen and (max-width: 768px) {
+    body { 
+        padding: 20px 10px;
+    }
+    .container {
+        padding: 20px;
+    }
+    .controls {
+        flex-wrap: wrap;
+    }
+    .footer {
+        flex-direction: column;
+        align-items: center;
+        gap: 10px;
+        text-align: center;
+    }
+    body::before {
+        right: -200px;
+    } /* Shift planet out of the way on small screens */
+}
+
+@media screen and (max-width: 480px) {
+    h1 {
+        font-size: 1.5em;
+    }
+    .radio-group {
+        flex-direction: column;
+        gap: 10px;
+    }
+    .controls {
+        flex-direction: column;
+        width: 100%;
+    }
+    .controls > * {
+        width: 100%;
+        text-align: center;
+        margin-bottom: 10px;
+    }
+    .controls select {
+        width: 100%;
+    }
+}

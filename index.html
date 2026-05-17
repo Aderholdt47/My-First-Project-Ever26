@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Space Mission Signup</title>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Rajdhani:wght@400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="stars"></div>
+
+<div class="container signup-container">
+    <h1>Project Genesis</h1>
+    <h2>Astronaut Application</h2>
+    
+    <div class="controls" style="justify-content: center;">
+        <a href="roster.html" class="nav-btn">View Active Roster</a>
+    </div>
+    
+    <form id="missionForm">
+        <div class="form-group">
+            <label for="name">Full Name *</label>
+            <input type="text" id="name" placeholder="Enter your name">
+            <div class="error" id="nameError">Identification required.</div>
+        </div>
+
+        <div class="form-group">
+            <label for="email">Comms Link (Email) *</label>
+            <input type="email" id="email" placeholder="astronaut@earth.com">
+            <div class="error" id="emailError">Valid communications link required.</div>
+        </div>
+
+        <div class="form-group">
+            <label for="role">Primary Directive (Role) *</label>
+            <select id="role">
+                <option value="">-- Select Role --</option>
+                <option value="Pilot">Pilot</option>
+                <option value="Engineer">Engineer</option>
+                <option value="Scientist">Scientist</option>
+                <option value="Medic">Medic</option>
+                <option value="Security">Security</option>
+            </select>
+            <div class="error" id="roleError">Role assignment is mandatory.</div>
+        </div>
+
+        <div class="form-group">
+            <label for="destination">Target Coordinates (Destination) *</label>
+            <select id="destination">
+                <option value="">-- Select Destination --</option>
+                <option value="Mars">Mars Base Alpha</option>
+                <option value="Moon">Lunar Gateway</option>
+                <option value="Space Station">Orbital Station Prime</option>
+                <option value="Europa">Europa Deep Ice</option>
+                <option value="Titan">Titan Atmospheric Lab</option>
+            </select>
+            <div class="error" id="destError">Destination lock required.</div>
+        </div>
+
+        <div class="form-group">
+            <label>Zero-G Experience Level *</label>
+            <div class="radio-group">
+                <label><input type="radio" name="experience" value="Beginner" checked> Cadet</label>
+                <label><input type="radio" name="experience" value="Intermediate"> Specialist</label>
+                <label><input type="radio" name="experience" value="Veteran"> Veteran</label>
+            </div>
+        </div>
+
+        <button type="submit" class="primary-btn">Initialize Launch Sequence</button>
+    </form>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
